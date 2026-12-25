@@ -293,6 +293,37 @@
   .part b { display: block; font-size: 18px; }
   .in .foot { font-size: 14px; color: var(--muted); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  /* ----- スタッフ用 ----- */
+  #staff { margin: 0 0 40px; border: 1px solid var(--gold); border-radius: 8px; }
+  #staff summary { padding: 14px 16px; font-size: 18px; font-weight: 700; color: var(--gold-hi); cursor: pointer; }
+  #staff summary:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  #staff > :not(summary) { margin-left: 16px; margin-right: 16px; }
+  #staff h3 { margin-top: 32px; margin-bottom: 8px; font-size: 20px; }
+  #staff ul, #staff ol { list-style: none; padding: 0; margin-top: 0; margin-bottom: 0; }
+  #staff .now { padding: 10px 12px; border-radius: 6px; background: var(--gold-hi); color: #2a1a08; font-weight: 700; }
+  #staff .note, #staff small { font-size: 14px; }
+  #staff small { display: block; }
+  #staff i { font-style: normal; }
+  #staff .tbd { color: #ff9d8f; font-weight: 700; }
+  #staff .check label { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  #staff .check input { flex: none; width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--ember); }
+  #staff .check input:checked + span { color: var(--muted); text-decoration: line-through; }
+  #staff .row { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 14px 8px; border-bottom: 1px solid var(--line); }
+  #staff .row time { font-size: 18px; font-weight: 700; color: var(--gold-hi); }
+  #staff .row time small { font-weight: 500; color: var(--ink); }
+  #staff .row b { font-size: 17px; }
+  #staff .row.on { background: rgba(255, 217, 138, 0.14); box-shadow: inset 4px 0 var(--gold-hi); }
+  #staff .dr { display: inline-block; padding: 0 6px; border: 1px solid var(--gold); border-radius: 4px; font-size: 12px; font-weight: 700; color: var(--gold); }
+  #staff .team { padding: 12px 0; border-top: 1px solid var(--line); }
+  #staff [hidden] { display: none; }
+  #st-form { padding-bottom: 16px; }
+  #st-form label { display: block; font-size: 14px; }
+  #st-form div { display: flex; gap: 8px; margin: 6px 0; }
+  #st-form input { width: 7em; height: 48px; padding: 0 12px; border: 1px solid var(--gold); border-radius: 6px; background: #1c1510; color: var(--ink); font-size: 22px; letter-spacing: 0.3em; }
+  #st-form button { height: 48px; padding: 0 20px; border: 0; border-radius: 6px; background: var(--gold-hi); color: #2a1a08; font-size: 16px; font-weight: 700; cursor: pointer; }
+  #st-form input:focus-visible, #st-form button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  #st-err { min-height: 1.8em; font-size: 14px; color: #ff9d8f; }
 </style>
 </head>
 <body>
@@ -373,10 +404,63 @@
       <h3>第二部　お楽しみ企画<span>18:00〜19:00</span></h3>
       <p>内容は告知動画で発表します。動画は準備中です。</p>
     </section>
+    <details id="staff">
+      <summary>スタッフ用タイムスケジュール</summary>
+      <form id="st-form">
+        <label for="st-pw">4桁のパスワード</label>
+        <div><input id="st-pw" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required><button type="submit">開く</button></div>
+        <p id="st-err" role="alert"></p>
+      </form>
+      <div id="st-body" hidden></div>
+    </details>
     <p class="foot">季節のイベント同好会　ゲームの順番や時間は、当日変わることがあります。</p>
   </div>
 </main>
 
+<script>
+// スタッフ用タイムスケジュール：中身は暗号化してあり、パスワードで復号して表示する
+(() => {
+const BOX = { salt: 'IYW84sSCxDSoJ5Rer+kUPA==', iv: 'fjVTkjc+VGh2O/mu', n: 600000, data: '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' };
+const $ = (id) => document.getElementById(id), bytes = (t) => Uint8Array.from(atob(t), (ch) => ch.charCodeAt(0));
+async function unlock(pw) {
+  const k0 = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(BOX.salt), iterations: BOX.n }, k0, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(BOX.iv) }, key, bytes(BOX.data)));
+}
+function start() {
+  const base = Date.UTC(2026, 11, 25, 8, 0, 0), rows = [...document.querySelectorAll('#staff .row')];
+  const name = (r) => r.querySelector('b').textContent, time = (r) => r.querySelector('time').firstChild.textContent;
+  function tick() {
+    const min = (Date.now() - base) / 60000; let i = -1;
+    rows.forEach((r, n) => { if (min >= Number(r.dataset.from)) i = n; });
+    rows.forEach((r, n) => r.classList.toggle('on', n === i));
+    const next = rows[i + 1], text = (i < 0 ? '開始前' : 'いま：' + name(rows[i])) + (next ? '　次は ' + time(next) + ' ' + name(next) : '');
+    if ($('st-now').textContent !== text) $('st-now').textContent = text;
+  }
+  tick(); setInterval(tick, 15000);
+  const KEY = 'xmas2026-check'; let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { /* storage blocked */ }
+  document.querySelectorAll('#staff [data-k]').forEach((el) => { el.checked = !!saved[el.dataset.k];
+    el.onchange = () => { saved[el.dataset.k] = el.checked; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* storage blocked */ } }; });
+}
+$('st-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = e.target.querySelector('button'); if (btn.disabled) return;
+  btn.disabled = true; $('st-err').textContent = '確認しています…';
+  try {
+    $('st-body').innerHTML = await unlock($('st-pw').value);
+    $('st-form').hidden = true; $('st-body').hidden = false; start();
+  } catch (err) {
+    $('st-err').textContent = window.crypto && crypto.subtle ? 'パスワードが違います。' : 'このブラウザでは開けません。別のブラウザで開いてください。';
+    $('st-pw').value = ''; $('st-pw').focus();
+  }
+  btn.disabled = false;
+});
+// URL の末尾に #staff を付けると、入力欄を開いた状態で表示する
+const open = () => { if (location.hash === '#staff') { $('staff').open = true; $('staff').scrollIntoView(); } };
+open(); addEventListener('hashchange', open);
+})();
+</script>
 <script type="importmap">
 {
   "imports": {
