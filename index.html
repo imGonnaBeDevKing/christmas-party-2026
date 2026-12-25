@@ -79,19 +79,6 @@
     .band .b-s1 { display: none; } .band .b-d { order: 4; flex-basis: 100%; }
   }
 
-  .count {
-    position: fixed; left: 0; right: 0;
-    top: calc(env(safe-area-inset-top, 0px) + var(--bar) + 3vh);
-    display: grid; justify-items: center; gap: 2px;
-    pointer-events: none; opacity: 0;
-    text-shadow: 0 0 34px rgba(255, 190, 100, 0.55);
-  }
-  .count .num {
-    font-family: var(--font-display); font-weight: 400;
-    font-size: clamp(3.4rem, 2rem + 6vw, 7.5rem); line-height: 1;
-    color: var(--gold-hi); font-variant-numeric: tabular-nums;
-  }
-  .count .num small { font-size: 0.34em; margin-left: 0.12em; color: var(--ember); }
 
   /* top row */
   .top {
@@ -129,8 +116,6 @@
     pointer-events: none;
     text-shadow: 0 1px 12px rgba(0, 0, 0, 0.62), 0 0 34px rgba(0, 0, 0, 0.42);
   }
-  .lead { margin: 0; display: flex; align-items: baseline; gap: 8px; font-size: 13px; line-height: 21px; letter-spacing: 0.21em; color: var(--gold); white-space: nowrap; }
-  .lead b { font-family: var(--font-display); font-weight: 400; font-size: 21px; letter-spacing: 0.03em; color: var(--gold-hi); }
   h1 {
     margin: var(--g1) 0 0; font-family: var(--font-display); font-weight: 400;
     font-size: var(--ts); line-height: 1; letter-spacing: 0; white-space: nowrap;
@@ -195,12 +180,12 @@
     .f-x dt { line-height: 21px; }
   }
   @media (min-aspect-ratio: 6/5) and (max-width: 843px) { .caption { --ts: 34px; } }
-  @media (min-aspect-ratio: 6/5) and (max-height: 430px) { .lead, .tag { display: none; } h1 { margin-top: 0; } }
+  @media (min-aspect-ratio: 6/5) and (max-height: 430px) { .tag { display: none; } h1 { margin-top: 0; } }
   /* portrait */
   @media (max-aspect-ratio: 6/5) {
     .desc { display: none; }
   }
-  @media (max-aspect-ratio: 6/5) and (max-height: 700px), (max-aspect-ratio: 6/5) and (max-width: 359px) { .lead { display: none; } h1 { margin-top: 0; } }
+  @media (max-aspect-ratio: 6/5) and (max-height: 700px), (max-aspect-ratio: 6/5) and (max-width: 359px) { h1 { margin-top: 0; } }
   @media (max-aspect-ratio: 6/5) and (max-width: 359px) { .caption { --ts: 34px; } }
   @media (max-aspect-ratio: 6/5) and (max-width: 374px) { .facts .f-x { grid-template-columns: 1fr; } .f-x dt { line-height: 21px; } }
   @media (max-aspect-ratio: 6/5) and (max-height: 540px) { .tag { display: none; } }
@@ -334,10 +319,6 @@
 <div class="lb top" id="lb-top"></div>
 <div class="lb bottom" id="lb-bottom"><p class="band"><span class="nb b-n">クリスマス会</span><i class="b-s1">｜</i><span class="nb b-d">日程：12月25日（金）17:00〜19:00</span><i class="b-s2">｜</i><span class="nb b-w">場所：大会議室</span></p></div>
 
-<div class="count" id="count" aria-hidden="true">
-  <span class="num"><span id="num">1</span><small>灯</small></span>
-</div>
-
 <div class="top">
   <p class="mark"><b>CHRISTMAS PARTY</b><i class="m-sub">／</i><span class="m-sub">予告編</span></p>
   <div class="top-actions">
@@ -348,7 +329,6 @@
 </div>
 
 <header class="caption" id="caption">
-  <p class="lead"><span><b>610</b>灯</span></p>
   <h1 id="title" aria-label="クリスマス会"><span class="c1">ク</span><span class="c2">リ</span><span class="c3">ス</span><span class="c4">マ</span><span class="c5">ス</span><span class="c6">会</span></h1>
   <p class="tag">集まるほど、輝く。</p>
   <dl class="facts">
@@ -356,7 +336,7 @@
     <div class="f-b"><dt>場所</dt><dd>大会議室<span class="seal" id="seal"><span>ワクワク</span><span>確定</span></span></dd></div>
     <div class="f-x" id="xrow" data-state="wait"><dt>クリスマス会まで</dt><dd role="timer" aria-live="off"><span class="c-lead">あと</span><span class="c-main"><b id="cD">0</b><span class="c-u">日</span><span class="c-t" id="cT">00:00:00</span></span><span class="c-msg">メリークリスマス</span></dd></div>
   </dl>
-  <p class="desc">灯りは 610。真上からは、ひまわりと同じ渦になります。</p>
+  <p class="desc">真上からは、ひまわりと同じ渦になります。</p>
 </header>
 
 <div class="dock" id="dock">
@@ -1281,7 +1261,7 @@ Promise.all([
 // ================================================================ intro control
 const clock = new THREE.Clock();
 let introOn = false, introStart = 0, sealed = false, shone = false;
-const ui = { count: $('count'), num: $('num'), flash: $('flash'), streak: $('streak'), lbt: $('lb-top'), lbb: $('lb-bottom'),
+const ui = { flash: $('flash'), streak: $('streak'), lbt: $('lb-top'), lbb: $('lb-bottom'),
              caption: $('caption'), title: $('title'), seal: $('seal') };
 function startIntro(fromMs) {
   introOn = true; introStart = performance.now() - fromMs;
@@ -1296,7 +1276,7 @@ function finishIntro(skipped) {
   introOn = false;
   root.classList.remove('intro'); root.classList.add('done');
   applyIntroUi(introState(T.end));
-  ui.caption.style.opacity = ''; ui.count.style.opacity = 0;
+  ui.caption.style.opacity = '';
   if (!sealed) { ui.seal.classList.add('stamped'); sealed = true; }
   themeA = themeB = userTheme; themeStart = performance.now() - 2000;
   placeCamera(fitDistance(), HOME.phi, HOME.theta);
@@ -1309,9 +1289,6 @@ function finishIntro(skipped) {
 function skipIntro() { if (introOn) finishIntro(true); }
 
 function applyIntroUi(S) {
-  const c = S.count;
-  ui.count.style.opacity = S.countVis;
-  if (ui.num.textContent !== String(c)) ui.num.textContent = String(Math.max(c, 1));
   ui.flash.style.opacity = Math.min(1, S.flash);
   ui.streak.style.opacity = S.streak;
   ui.streak.style.transform = `scaleX(${0.2 + 0.8 * easeOutCubic(clamp01((S.t - T.boom) / 233))})`;
