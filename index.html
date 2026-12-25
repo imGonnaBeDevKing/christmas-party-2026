@@ -283,6 +283,12 @@
   .part ul { list-style: none; margin: 0; padding: 0; }
   .part li { padding: 12px 0; border-top: 1px solid var(--line); }
   .part li:first-child { border-top: 0; padding-top: 0; }
+  #lyrics { margin-top: 10px; scroll-margin-top: 16px; }
+  #lyrics summary { padding: 10px 16px; border: 1px solid var(--gold); border-radius: 8px; color: var(--gold-hi); cursor: pointer; font-weight: 700; }
+  #lyrics[open] span { display: none; }
+  #lyrics:not([open]) em { display: none; }
+  #lyrics em { font-style: normal; }
+  #lyrics p { margin: 1.2em 0; font-size: 18px; line-height: 1.85; }
   .part b { display: block; font-size: 18px; }
   .in .foot { font-size: 14px; color: var(--muted); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -382,7 +388,21 @@
     <section class="part">
       <h3>第一部　演奏とゲーム<span>17:00〜18:00</span></h3>
       <ul>
-        <li><b>オープニング　ギター演奏</b><p>竹内さんの演奏で始まります。</p></li>
+        <li><b>オープニング　ギター演奏</b><p>竹内さんが「怪獣の花唄」（Vaundy）を演奏します。</p>
+          <details id="lyrics">
+            <summary>歌詞を<span>見る</span><em>閉じる</em></summary>
+            <p>思い出すのは君の歌<br>会話よりも鮮明だ<br>どこに行ってしまったの<br>いつも探すんだよ</p>
+            <p>思い出すのは<br>君の歌<br>歌い笑う顔が鮮明だ<br>君に似合うんだよ<br>ずっと見ていたいよ</p>
+            <p>でも最後に見たいのは<br>きっともう君の夢の中<br>もう一度<br>また聞かせてくれよ<br>聞きたいんだ</p>
+            <p>もっと<br>騒げ怪獣の歌<br>まだ消えない<br>夢の歌唱えて<br>君がいつも<br>歌う怪獣の歌<br>まだ消えない<br>口ずさんでしまうよ</p>
+            <p>思い出すのは<br>君がいた<br>ギター持ってる<br>君がいた<br>忘れられないんだよ<br>だから僕が歌うよ</p>
+            <p>でも最後に見たいのは<br>きっともう君の夢の中<br>もう一度<br>また聞かせてくれよ<br>聞きたいんだ</p>
+            <p>もっと<br>騒げ怪獣の歌<br>まだ消えない<br>夢の歌唱えて<br>君がいつも<br>歌う怪獣の歌<br>まだ消えない<br>口ずさんでしまうよ</p>
+            <p>落ちてく過去は鮮明で<br>見せたい未来は繊細で<br>すぎてく日々には鈍感な君へ</p>
+            <p>ねぇ、もっと<br>騒げ怪獣の歌<br>まだ消えない<br>夢の歌唱えて<br>君がいつも<br>歌う怪獣の歌<br>まだ消えない<br>口ずさんでしまうよ</p>
+            <p>ねぇ、僕ら<br>眠れない夜に手を伸ばして<br>眠らない夜をまた伸ばして<br>眠くないまだね<br>そんな日々でいたいのにな<br>懲りずに<br>眠れない夜に手を伸ばして<br>眠らない夜をまた伸ばして<br>眠くないまだね<br>そんな夜に歌う<br>怪獣の歌</p>
+          </details>
+        </li>
         <li><b>ボール・オーバー</b><p>弓や銃のおもちゃで、ボウリングの玉を押し合う対戦ゲーム。</p></li>
         <li><b>リアクションゲーム</b><p>リアクションだけを見て、何をしているところかを当てます。</p></li>
         <li><b>前田さんタイム</b></li>
@@ -445,7 +465,7 @@ $('st-form').addEventListener('submit', async (e) => {
   btn.disabled = false;
 });
 // URL の末尾に #staff を付けると、入力欄を開いた状態で表示する
-const open = () => { if (location.hash === '#staff') { $('staff').open = true; $('staff').scrollIntoView(); } };
+const open = () => { if (location.hash === '#lyrics') { $('lyrics').open = true; $('lyrics').scrollIntoView(); } if (location.hash === '#staff') { $('staff').open = true; $('staff').scrollIntoView(); } };
 open(); addEventListener('hashchange', open);
 })();
 </script>
