@@ -288,7 +288,9 @@
   #lyrics[open] span { display: none; }
   #lyrics:not([open]) em { display: none; }
   #lyrics em { font-style: normal; }
-  #lyrics p { margin: 1.2em 0; font-size: 18px; line-height: 1.85; }
+  #lyrics p { margin: 1em 0; font-size: clamp(18px, 6.4vw, 30px); font-weight: 700; line-height: 1.5; }
+  /* 大画面に映す時は、画面幅いっぱいに大きく出す */
+  @media (min-width: 760px) { #lyrics p { width: 80vw; margin-left: calc(50% - 40vw); font-size: max(30px, min(5vw, 10vh)); line-height: 1.4; } }
   .part b { display: block; font-size: 18px; }
   .in .foot { font-size: 14px; color: var(--muted); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
