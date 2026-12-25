@@ -92,7 +92,6 @@
     color: var(--gold-hi); font-variant-numeric: tabular-nums;
   }
   .count .num small { font-size: 0.34em; margin-left: 0.12em; color: var(--ember); }
-  .count .eq { margin: 0; font-size: clamp(0.95rem, 0.8rem + 0.6vw, 1.3rem); color: var(--ember); letter-spacing: 0.06em; font-variant-numeric: tabular-nums; min-height: 1.5em; }
 
   /* top row */
   .top {
@@ -306,7 +305,6 @@
 
 <div class="count" id="count" aria-hidden="true">
   <span class="num"><span id="num">1</span><small>灯</small></span>
-  <p class="eq" id="eq"></p>
 </div>
 
 <div class="top">
@@ -1199,7 +1197,7 @@ Promise.all([
 // ================================================================ intro control
 const clock = new THREE.Clock();
 let introOn = false, introStart = 0, sealed = false, shone = false;
-const ui = { count: $('count'), num: $('num'), eq: $('eq'), flash: $('flash'), streak: $('streak'), lbt: $('lb-top'), lbb: $('lb-bottom'),
+const ui = { count: $('count'), num: $('num'), flash: $('flash'), streak: $('streak'), lbt: $('lb-top'), lbb: $('lb-bottom'),
              caption: $('caption'), title: $('title'), seal: $('seal') };
 function startIntro(fromMs) {
   introOn = true; introStart = performance.now() - fromMs;
@@ -1230,8 +1228,6 @@ function applyIntroUi(S) {
   const c = S.count;
   ui.count.style.opacity = S.countVis;
   if (ui.num.textContent !== String(c)) ui.num.textContent = String(Math.max(c, 1));
-  const k = c >= 610 ? 14 : tickIndex(S.t);
-  ui.eq.textContent = k >= 2 ? `${FIB[k - 2]} ＋ ${FIB[k - 1]} ＝ ${FIB[k]}` : '';
   ui.flash.style.opacity = Math.min(1, S.flash);
   ui.streak.style.opacity = S.streak;
   ui.streak.style.transform = `scaleX(${0.2 + 0.8 * easeOutCubic(clamp01((S.t - T.boom) / 233))})`;
